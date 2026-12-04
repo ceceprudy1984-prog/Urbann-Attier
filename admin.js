@@ -802,7 +802,7 @@ async function loadOverview() {
   const [products, orders, pending, recent] = await Promise.all([
     supabaseClient.from("products").select("id", { count: "exact", head: true }),
     supabaseClient.from("orders").select("id", { count: "exact", head: true }),
-    supabaseClient.from("orders").select("id", { count: "exact", head: true }).or("status.eq.needs_confirmation,and(payment_status.eq.waiting_confirmation,payment_method.neq.midtrans_snap)").neq("status", "cancelled"),
+    supabaseClient.from("orders").select("id", { count: "exact", head: true }).or("status.eq.needs_confirmation,and(payment_status.eq.waiting_confirmation,payment_method.neq.midtrans_snap,payment_method.neq.doku_checkout)").neq("status", "cancelled"),
     supabaseClient.from("orders").select("id, order_number, customer_name, total_amount, status, payment_status, payment_method, created_at").order("created_at", { ascending: false }).limit(6),
   ]);
   const failed = [products, orders, pending, recent].find((result) => result.error);
@@ -965,6 +965,16 @@ const PAYMENT_STATUS_LABELS = {
 
 function orderStatusLabel(status) { return ORDER_STATUS_LABELS[status] || status || "—"; }
 function paymentStatusLabel(status, paymentMethod = null) {
+  if (paymentMethod === "doku_checkout") {
+    const dokuLabels = {
+      unpaid: "Belum dibayar",
+      waiting_confirmation: "Menunggu pembayaran DOKU",
+      paid: "Lunas",
+      rejected: "Kedaluwarsa",
+      refunded: "Dana dikembalikan",
+    };
+    return dokuLabels[status] || PAYMENT_STATUS_LABELS[status] || status || "—";
+  }
   if (paymentMethod === "midtrans_snap") {
     const midtransLabels = {
       unpaid: "Belum dibayar",
@@ -1014,7 +1024,7 @@ function renderOrders() {
   const orders = state.orders.filter((order) => {
     const matchesQuery = `${order.order_number} ${order.customer_name} ${order.customer_phone}`.toLocaleLowerCase("id-ID").includes(query);
     const matchesFilter = state.ordersFilter === "all"
-      || (state.ordersFilter === "pending" && order.status !== "cancelled" && (order.status === "needs_confirmation" || (order.payment_status === "waiting_confirmation" && order.payment_method !== "midtrans_snap")))
+      || (state.ordersFilter === "pending" && order.status !== "cancelled" && (order.status === "needs_confirmation" || (order.payment_status === "waiting_confirmation" && !["midtrans_snap", "doku_checkout"].includes(order.payment_method))))
       || order.status === state.ordersFilter;
     return matchesQuery && matchesFilter;
   });

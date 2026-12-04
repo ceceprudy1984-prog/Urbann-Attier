@@ -4,8 +4,23 @@ verify_jwt = false
 [functions.midtrans-notification]
 verify_jwt = false
 
+[functions.create-doku-payment]
+verify_jwt = false
+
+[functions.doku-notification]
+verify_jwt = false
+
+[functions.get-doku-payment-status]
+verify_jwt = false
+
 [functions.promo-email]
 verify_jwt = false
 
 [functions.analytics-traffic]
+verify_jwt = false
+
+[functions.capture-ga4-checkout]
+verify_jwt = false
+
+[functions.ga4-purchase]
 verify_jwt = false

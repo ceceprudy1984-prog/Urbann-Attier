@@ -2,6 +2,8 @@
 
 Folder ini berisi migrasi Supabase untuk website Urbann Attier. Project yang saat ini dipakai website bernama `urbann attier store`. Jalankan hanya migrasi yang belum diterapkan pada project tersebut; jangan menjalankan migrasi awal berulang kali.
 
+> **Status terbaru:** checkout yang sedang dikerjakan memakai DOKU Checkout Sandbox. Langkah di bawah yang menyebut `create-midtrans-payment`, `midtrans-notification`, atau kredensial Midtrans adalah panduan lama dan bukan instruksi deploy yang berlaku untuk checkout DOKU. Lihat [`PLAN-SUPABASE-PAYMENT.md`](../PLAN-SUPABASE-PAYMENT.md) untuk status dan urutan rilis terkini. Jangan deploy checkout ke website live sebelum akun DOKU Production siap.
+
 ## Membuat database
 
 1. Buka project Supabase `urbann attier store` dan **SQL Editor**.

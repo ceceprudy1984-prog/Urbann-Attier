@@ -5,6 +5,11 @@ const checkoutEmpty = document.querySelector("#checkoutEmpty");
 const recipientForm = document.querySelector("#recipientForm");
 const checkoutActionStatus = document.querySelector("#checkoutActionStatus");
 const checkoutWhatsAppButton = document.querySelector("#checkoutPaymentButton");
+const dokuPaymentResult = document.querySelector("#dokuPaymentResult");
+const dokuPaymentTitle = document.querySelector("#dokuPaymentTitle");
+const dokuPaymentMessage = document.querySelector("#dokuPaymentMessage");
+const dokuPaymentDetail = document.querySelector("#dokuPaymentDetail");
+const retryDokuPaymentStatusButton = document.querySelector("#retryDokuPaymentStatus");
 const destinationSearchInput = document.querySelector("#shippingDestinationSearch");
 const destinationSearchButton = document.querySelector("#searchShippingDestination");
 const destinationResults = document.querySelector("#shippingDestinationResults");
@@ -14,7 +19,9 @@ const shippingRateStatus = document.querySelector("#shippingRateStatus");
 const shippingRateList = document.querySelector("#shippingRateList");
 const checkoutTokenStorageKey = "urbann-attier-checkout-token-v1";
 const checkoutFingerprintStorageKey = "urbann-attier-checkout-fingerprint-v1";
+const dokuPaymentStatusTokenStorageKey = "urbann-attier-doku-status-token-v1";
 const SHIPPING_WEIGHT_PER_PIECE_GRAMS = 500;
+const isDokuPaymentReturn = new URLSearchParams(window.location.search).get("payment_return") === "doku";
 
 let selectedDestination = null;
 let availableShippingRates = [];
@@ -191,6 +198,12 @@ function renderCheckout() {
   serverPaymentSummary = null;
   const items = UrbannCart.getItems();
   UrbannCart.updateBadges();
+
+  if (isDokuPaymentReturn) {
+    checkoutContent.hidden = true;
+    checkoutEmpty.hidden = true;
+    return;
+  }
 
   if (!items.length) {
     checkoutContent.hidden = true;
@@ -477,8 +490,6 @@ shippingRateList?.addEventListener("change", (event) => {
   updateCheckoutSummary();
 });
 
-let snapScriptPromise = null;
-
 async function getFunctionErrorMessage(error, fallback = "Pembayaran belum dapat disiapkan.") {
   const response = error?.context;
   if (response && typeof response.clone === "function") {
@@ -491,26 +502,6 @@ async function getFunctionErrorMessage(error, fallback = "Pembayaran belum dapat
     }
   }
   return error?.message || fallback;
-}
-
-function loadMidtransSnap(clientKey) {
-  if (window.snap?.pay) return Promise.resolve();
-  if (snapScriptPromise) return snapScriptPromise;
-
-  snapScriptPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://app.sandbox.midtrans.com/snap/snap.js";
-    script.dataset.clientKey = clientKey;
-    script.onload = () => window.snap?.pay
-      ? resolve()
-      : reject(new Error("Komponen pembayaran Midtrans belum siap."));
-    script.onerror = () => reject(new Error("Halaman pembayaran Midtrans gagal dimuat. Periksa koneksi lalu coba lagi."));
-    document.head.append(script);
-  }).catch((error) => {
-    snapScriptPromise = null;
-    throw error;
-  });
-  return snapScriptPromise;
 }
 
 recipientForm?.addEventListener("submit", async (event) => {
@@ -566,7 +557,19 @@ recipientForm?.addEventListener("submit", async (event) => {
   checkoutActionStatus.textContent = "Memeriksa stok, harga, dan tarif pengiriman di server.";
 
   try {
-    const { data, error } = await client.functions.invoke("create-midtrans-payment", {
+    try {
+      const analyticsContext = await window.urbannGetAnalyticsContext?.();
+      if (analyticsContext?.clientId && analyticsContext?.sessionId) {
+        const { error: analyticsError } = await client.functions.invoke("capture-ga4-checkout", {
+          body: { checkoutToken: token, ...analyticsContext },
+        });
+        if (analyticsError) console.warn("GA4 checkout context could not be saved.", analyticsError.message);
+      }
+    } catch (analyticsError) {
+      console.warn("GA4 checkout context could not be saved.", analyticsError);
+    }
+
+    const { data, error } = await client.functions.invoke("create-doku-payment", {
       body: {
         checkoutToken: token,
         memberAccessToken: checkoutMemberSession?.access_token || null,
@@ -582,9 +585,10 @@ recipientForm?.addEventListener("submit", async (event) => {
       },
     });
     if (error) throw new Error(data?.error || await getFunctionErrorMessage(error));
-    if (data?.error || !data?.snapToken || !data?.clientKey || !data?.orderNumber) {
+    if (data?.error || !data?.paymentUrl || !data?.orderNumber) {
       throw new Error(data?.error || "Respons pembayaran tidak lengkap.");
     }
+    sessionStorage.setItem(dokuPaymentStatusTokenStorageKey, token);
 
     serverPaymentSummary = {
       amount: Number(data.amount),
@@ -595,28 +599,8 @@ recipientForm?.addEventListener("submit", async (event) => {
     };
     updateCheckoutSummary();
 
-    await loadMidtransSnap(data.clientKey);
-    checkoutActionStatus.textContent = `Pesanan ${data.orderNumber} dibuat dengan total ${data.formattedAmount}. Selesaikan pembayaran pada jendela Midtrans.`;
-    window.snap.pay(data.snapToken, {
-      onSuccess: () => {
-        checkoutWhatsAppButton.disabled = true;
-        checkoutWhatsAppButton.textContent = "Menunggu konfirmasi pembayaran";
-        checkoutActionStatus.textContent = `Midtrans melaporkan pembayaran pesanan ${data.orderNumber} selesai. Server sedang mengonfirmasi transaksi; jangan lakukan pembayaran ulang.`;
-      },
-      onPending: () => {
-        checkoutActionStatus.textContent = `Pesanan ${data.orderNumber} menunggu pembayaran. Anda dapat melanjutkan pembayaran dari checkout ini.`;
-      },
-      onError: () => {
-        paymentRetryAvailable = true;
-        updateOrderButton();
-        checkoutActionStatus.textContent = `Pembayaran pesanan ${data.orderNumber} belum berhasil. Coba lagi atau pilih metode pembayaran lain.`;
-      },
-      onClose: () => {
-        paymentRetryAvailable = true;
-        updateOrderButton();
-        checkoutActionStatus.textContent = `Jendela pembayaran ditutup. Pesanan ${data.orderNumber} tetap menunggu pembayaran; klik “Pilih metode pembayaran lain” untuk membuka pilihan Midtrans kembali.`;
-      },
-    });
+    checkoutActionStatus.textContent = `Pesanan ${data.orderNumber} dibuat dengan total ${data.formattedAmount}. Mengalihkan ke halaman pembayaran DOKU.`;
+    window.location.assign(data.paymentUrl);
   } catch (error) {
     checkoutActionStatus.textContent = `Pembayaran belum dapat dibuka: ${error.message || "Terjadi kesalahan."}`;
   } finally {
@@ -628,3 +612,97 @@ recipientForm?.addEventListener("input", () => {
   serverPaymentSummary = null;
   updateCheckoutSummary();
 });
+
+async function requestDokuPaymentStatus() {
+  const checkoutToken = sessionStorage.getItem(dokuPaymentStatusTokenStorageKey)
+    || sessionStorage.getItem(checkoutTokenStorageKey)
+    || "";
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(checkoutToken)) {
+    throw new Error("Sesi pembayaran ini tidak ditemukan di browser. Jika Anda sudah membayar, hubungi admin dan sertakan nomor pesanan.");
+  }
+
+  const client = window.urbannSupabaseClient;
+  if (!client) throw new Error("Koneksi status pembayaran belum tersedia. Periksa kembali beberapa saat lagi.");
+  const { data, error } = await client.functions.invoke("get-doku-payment-status", {
+    body: { checkoutToken },
+  });
+  if (error) throw new Error(data?.error || await getFunctionErrorMessage(error));
+  if (data?.error || !data?.orderNumber || !data?.paymentStatus) {
+    throw new Error(data?.error || "Status pesanan belum dapat dibaca.");
+  }
+  return data;
+}
+
+function showDokuPaymentStatus(data) {
+  const orderNumber = String(data.orderNumber);
+  const paymentStatus = String(data.paymentStatus);
+  const orderStatus = String(data.orderStatus || "");
+  retryDokuPaymentStatusButton.hidden = true;
+  const amount = Number(data.amount);
+  const amountLabel = Number.isSafeInteger(amount) && amount >= 0 ? ` · Total: ${UrbannCart.formatRupiah(amount)}` : "";
+  dokuPaymentDetail.textContent = `Nomor pesanan: ${orderNumber}${amountLabel}`;
+
+  if (paymentStatus === "paid" && orderStatus === "cancelled") {
+    dokuPaymentTitle.textContent = "Pembayaran terkonfirmasi, pesanan dibatalkan";
+    dokuPaymentMessage.textContent = "Catatan pembayaran menunjukkan dana telah diterima, tetapi pesanan ini dibatalkan. Hubungi admin sebelum membuat pesanan baru.";
+    sessionStorage.removeItem(checkoutTokenStorageKey);
+    sessionStorage.removeItem(checkoutFingerprintStorageKey);
+    UrbannCart.clear();
+    return true;
+  }
+  if (paymentStatus === "paid") {
+    dokuPaymentTitle.textContent = "Pembayaran berhasil";
+    dokuPaymentMessage.textContent = "DOKU telah mengonfirmasi pembayaran. Pesanan Anda tercatat lunas dan akan diproses oleh admin.";
+    sessionStorage.removeItem(checkoutTokenStorageKey);
+    sessionStorage.removeItem(checkoutFingerprintStorageKey);
+    UrbannCart.clear();
+    return true;
+  }
+  if (paymentStatus === "rejected" || paymentStatus === "refunded") {
+    dokuPaymentTitle.textContent = paymentStatus === "refunded" ? "Dana telah dikembalikan" : "Pembayaran belum berhasil";
+    dokuPaymentMessage.textContent = paymentStatus === "refunded"
+      ? "Catatan pesanan menunjukkan dana telah dikembalikan. Hubungi admin jika Anda masih memiliki pertanyaan."
+      : "DOKU melaporkan pembayaran gagal atau kedaluwarsa. Jika saldo Anda sudah terpotong, jangan membayar ulang; hubungi admin.";
+    sessionStorage.removeItem(checkoutTokenStorageKey);
+    sessionStorage.removeItem(checkoutFingerprintStorageKey);
+    return true;
+  }
+
+  dokuPaymentTitle.textContent = "Menunggu konfirmasi pembayaran";
+  dokuPaymentMessage.textContent = "Belum ada konfirmasi final dari DOKU. Status akan diperbarui setelah notifikasi pembayaran diterima. Jika Anda sudah membayar, jangan membayar ulang.";
+  return false;
+}
+
+async function checkDokuPaymentStatus({ retry = false } = {}) {
+  if (!isDokuPaymentReturn) return;
+  dokuPaymentResult.hidden = false;
+  dokuPaymentTitle.textContent = "Memeriksa pembayaran";
+  dokuPaymentMessage.textContent = "Kami sedang meminta status terbaru dari server.";
+  dokuPaymentDetail.textContent = "";
+  retryDokuPaymentStatusButton.hidden = true;
+  retryDokuPaymentStatusButton.disabled = true;
+
+  const attempts = retry ? 1 : 8;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      const data = await requestDokuPaymentStatus();
+      if (showDokuPaymentStatus(data)) return;
+      if (attempt < attempts - 1) await new Promise((resolve) => window.setTimeout(resolve, 3000));
+    } catch (error) {
+      dokuPaymentTitle.textContent = "Status belum dapat diperiksa";
+      dokuPaymentMessage.textContent = error.message || "Koneksi status pembayaran bermasalah.";
+      break;
+    }
+  }
+
+  retryDokuPaymentStatusButton.hidden = false;
+  retryDokuPaymentStatusButton.disabled = false;
+}
+
+retryDokuPaymentStatusButton?.addEventListener("click", () => checkDokuPaymentStatus({ retry: true }));
+if (isDokuPaymentReturn) {
+  dokuPaymentResult.hidden = false;
+  checkoutContent.hidden = true;
+  checkoutEmpty.hidden = true;
+  checkDokuPaymentStatus();
+}

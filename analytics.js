@@ -37,6 +37,34 @@
     });
   };
 
+  window.urbannGetAnalyticsContext = () => new Promise((resolve) => {
+    const context = { clientId: null, sessionId: null };
+    let pending = 2;
+    let finished = false;
+    const complete = () => {
+      pending -= 1;
+      if (pending <= 0 && !finished) {
+        finished = true;
+        window.clearTimeout(timeoutId);
+        resolve(context.clientId && context.sessionId ? context : null);
+      }
+    };
+    const timeoutId = window.setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      resolve(context.clientId && context.sessionId ? context : null);
+    }, 1500);
+    window.gtag("get", measurementId, "client_id", (value) => {
+      if (typeof value === "string" && /^\d+\.\d+$/.test(value)) context.clientId = value;
+      complete();
+    });
+    window.gtag("get", measurementId, "session_id", (value) => {
+      const sessionId = Number(value);
+      if (Number.isSafeInteger(sessionId) && sessionId > 0) context.sessionId = sessionId;
+      complete();
+    });
+  });
+
   const productMarkup = [...document.querySelectorAll('script[type="application/ld+json"]')]
     .map((element) => {
       try { return JSON.parse(element.textContent); } catch { return null; }
