@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Check out the website
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -54,7 +56,23 @@ jobs:
           git add sitemap.xml produk/
           if ! git diff --cached --quiet; then
             git commit -m "Perbarui halaman SEO dari katalog produk"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "Generated SEO changes conflict with the latest main branch."
+                exit 1
+              fi
+
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+
+              echo "Push attempt ${attempt} failed; retrying with the latest main branch."
+            done
+
+            echo "Unable to push generated SEO changes after three attempts."
+            exit 1
           fi
 
       - name: Configure GitHub Pages
