@@ -415,3 +415,15 @@ th {
     font-size: 18px;
   }
 }
+.contact-footer {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 18px 12px 24px;
+  color: #70686a;
+  text-align: center;
+  font-size: 12px;
+}
+.contact-footer p { margin: 0; }
+.contact-footer a { color: #8d6c37; font-weight: 700; text-underline-offset: 3px; }
+.contact-footer a:hover { color: #7d1e2c; }

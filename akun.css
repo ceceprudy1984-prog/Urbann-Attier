@@ -57,6 +57,110 @@ body.account-body {
 .account-card h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 7vw, 38px); }
 .account-intro { margin: 10px 0 24px; color: var(--account-muted); line-height: 1.6; overflow-wrap: anywhere; }
 
+.member-benefits {
+  display: none;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 18px;
+  border: 1px solid #e7d8bf;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fbf7f0, #fffdfa);
+}
+body.account-register-mode .member-benefits { display: grid; }
+.member-benefits-heading .account-eyebrow { margin-bottom: 5px; }
+.member-benefits-heading h2 { margin: 0; font: 700 21px/1.2 Georgia, "Times New Roman", serif; }
+.member-benefits-list { display: grid; gap: 11px; }
+.member-benefit-item { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: start; gap: 11px; }
+.member-benefit-value { padding-top: 2px; color: #9b753c; font: 700 13px/1.35 Georgia, "Times New Roman", serif; }
+.member-benefit-item h3 { margin: 0 0 3px; color: var(--account-charcoal); font-size: 13px; }
+.member-benefit-item p { margin: 0; color: var(--account-muted); font-size: 12px; line-height: 1.5; }
+.member-benefits-note { margin: 0; padding-top: 10px; border-top: 1px solid #e8ddd0; color: var(--account-muted); font-size: 11px; line-height: 1.45; }
+
+body.account-register-mode .account-brand {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 22px;
+  gap: 0;
+}
+body.account-register-mode .account-brand img {
+  width: min(220px, 76%);
+  height: auto;
+  aspect-ratio: 7 / 4;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #101010;
+  box-shadow: 0 9px 24px rgb(23 18 13 / 18%);
+}
+body.account-policy-mode .account-brand {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24px;
+  gap: 0;
+}
+body.account-policy-mode .account-brand img {
+  width: min(220px, 76%);
+  height: auto;
+  aspect-ratio: 7 / 4;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #101010;
+  box-shadow: 0 9px 24px rgb(23 18 13 / 18%);
+}
+body.account-policy-mode .account-brand span { display: none; }
+body.account-register-mode .account-brand span,
+body.account-register-mode #authPanel > .account-eyebrow,
+body.account-register-mode #accountIntro { display: none; }
+body.account-register-mode #accountTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.account-password-field { position: relative; }
+.account-password-field input { padding-right: 50px !important; }
+.account-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 7px;
+  color: #786b5f;
+  background: transparent;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.account-password-toggle:hover { color: #870b2d; background: #f6efe6; }
+.account-password-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.account-password-toggle .password-eye-slash { display: none; }
+.account-password-toggle.is-visible .password-eye-slash { display: block; }
+.contact-footer {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin: 0 auto;
+  padding: 18px 12px 24px;
+  color: var(--account-muted);
+  text-align: center;
+  font-size: 12px;
+}
+.contact-footer p { margin: 0; }
+.contact-footer a { color: #8d6c37; font-weight: 700; text-underline-offset: 3px; }
+.contact-footer a:hover { color: #7d1e2c; }
+
 .account-form { display: grid; gap: 10px; }
 .account-form[hidden], .account-profile[hidden] { display: none; }
 .account-form > label:not(.account-consent) { margin-top: 5px; font-size: 14px; font-weight: 700; }
@@ -184,52 +288,21 @@ body.account-body {
 .account-profile .account-status { margin-top: -12px; }
 .account-profile .account-logout { margin-top: 0; }
 
-.floating-chat-link {
-  position: fixed;
-  right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
-  z-index: 1200;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 18px;
-  border: 1px solid rgb(255 255 255 / 22%);
-  border-radius: 999px;
-  color: #fff;
-  background: #168b50;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  animation: hero-cta-pulse 2.6s ease-in-out 1.1s infinite;
-}
-.floating-chat-link:hover { background: #117744; }
-.floating-chat-icon { display: grid; width: 24px; height: 24px; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: 13px; line-height: 1; }
-
-@keyframes hero-cta-pulse {
-  0%, 100% { transform: scale(1); text-shadow: 0 0 6px rgb(227 195 133 / 32%); }
-  50% { transform: scale(1.055); text-shadow: 0 0 15px rgb(247 229 192 / 82%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-chat-link { animation: none; }
-}
-
-@media (max-width: 768px) {
-  .floating-chat-link { animation: floating-chat-mobile-pulse 2.4s ease-in-out infinite !important; }
-}
-
-@keyframes floating-chat-mobile-pulse {
-  0%, 100% { box-shadow: 0 8px 24px rgb(0 0 0 / 22%), 0 0 0 0 rgb(22 139 80 / 0%); }
-  50% { box-shadow: 0 8px 24px rgb(0 0 0 / 22%), 0 0 0 8px rgb(22 139 80 / 22%); }
-}
-
 @media (max-width: 480px) {
   .account-shell { width: min(100% - 20px, 520px); padding-top: 16px; }
   .account-card { border-radius: 14px; }
+  body.account-register-mode .account-card { padding: 22px 18px 20px; }
+  body.account-register-mode .account-brand { margin-bottom: 18px; }
+  body.account-register-mode .account-brand img { width: min(220px, 78%); }
+  body.account-register-mode .account-form { gap: 8px; }
+  .member-benefits { gap: 10px; margin-bottom: 18px; padding: 14px; }
+  .member-benefits-heading h2 { font-size: 19px; }
+  .member-benefit-item { grid-template-columns: 68px minmax(0, 1fr); gap: 8px; }
+  .member-benefit-item p { font-size: 12px; }
+  body.account-register-mode .account-form > label:not(.account-consent) { margin-top: 4px; font-size: 13px; }
+  body.account-register-mode .account-form input:not([type="checkbox"]) { min-height: 44px; }
+  .account-password-toggle { width: 40px; height: 40px; }
   .member-status-card, .account-profile-section { padding: 16px; }
   .member-status-heading { align-items: flex-start; flex-direction: column; }
   .member-token-card { align-items: flex-start; flex-direction: column; }
-  .floating-chat-link { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); min-height: 48px; padding: 0 15px; }
 }

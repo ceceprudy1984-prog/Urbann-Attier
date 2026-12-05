@@ -8,10 +8,10 @@
     <title>Akun Pelanggan | Urbann Attier</title>
     <meta name="description" content="Daftar atau masuk ke akun pelanggan Urbann Attier." />
     <link rel="icon" type="image/x-icon" href="assets/Urban Attier.jpg" />
-    <link rel="stylesheet" href="akun.css" />
+    <link rel="stylesheet" href="akun.css?v=20261205-member-benefits" />
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
-    <script src="akun.js" defer></script>
+    <script src="akun.js?v=20261205-register-member-form" defer></script>
   </head>
   <body class="account-body">
     <main class="account-shell">
@@ -26,6 +26,28 @@
           <p class="account-eyebrow">AKUN PELANGGAN</p>
           <h1 id="accountTitle">Masuk ke akun Anda</h1>
           <p class="account-intro" id="accountIntro">Masuk untuk mengelola akun pelanggan Urbann Attier.</p>
+
+          <section class="member-benefits" id="memberBenefits" aria-labelledby="memberBenefitsTitle">
+            <div class="member-benefits-heading">
+              <p class="account-eyebrow">KEUNTUNGAN MEMBER</p>
+              <h2 id="memberBenefitsTitle">Benefit yang Anda dapatkan</h2>
+            </div>
+            <div class="member-benefits-list">
+              <article class="member-benefit-item">
+                <span class="member-benefit-value">5% × 5</span>
+                <div><h3>Diskon member</h3><p>Diskon 5% untuk maksimal lima pesanan harga ecer yang memenuhi syarat. Potongan dihitung dari subtotal produk harga ecer, tidak termasuk ongkir dan pengemasan.</p></div>
+              </article>
+              <article class="member-benefit-item">
+                <span class="member-benefit-value">Terlacak</span>
+                <div><h3>Kuota transparan</h3><p>Lihat kuota diskon yang tersisa, sudah terpakai, atau sedang ditahan oleh pesanan berjalan di halaman akun Anda.</p></div>
+              </article>
+              <article class="member-benefit-item">
+                <span class="member-benefit-value">Opsional</span>
+                <div><h3>Kabar produk dan promo</h3><p>Terima informasi produk baru dan promo melalui email jika Anda menyetujuinya. Anda dapat berhenti kapan saja.</p></div>
+              </article>
+            </div>
+            <p class="member-benefits-note">Kuota diskon dihitung setelah pembayaran berhasil. Pesanan yang masih menunggu pembayaran dapat menahan kuota sementara.</p>
+          </section>
 
           <form id="loginForm" class="account-form">
             <label for="loginEmail">Email</label>
@@ -44,10 +66,20 @@
             <label for="registerEmail">Email</label>
             <input id="registerEmail" name="email" type="email" autocomplete="email" required />
             <label for="registerPassword">Kata sandi</label>
-            <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required />
+            <div class="account-password-field">
+              <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required />
+              <button class="account-password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/><path class="password-eye-slash" d="m3 3 18 18"/></svg>
+              </button>
+            </div>
             <small class="account-hint">Gunakan minimal 8 karakter.</small>
             <label for="registerPasswordConfirm">Ulangi kata sandi</label>
-            <input id="registerPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required />
+            <div class="account-password-field">
+              <input id="registerPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required />
+              <button class="account-password-toggle" type="button" data-password-toggle="registerPasswordConfirm" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/><path class="password-eye-slash" d="m3 3 18 18"/></svg>
+              </button>
+            </div>
             <p class="account-terms-note">Dengan membuat akun, Anda menyetujui <a href="kebijakan-privasi.html" target="_blank" rel="noopener noreferrer">ketentuan akun dan kebijakan privasi</a>.</p>
             <label class="account-consent" for="emailMarketingConsent">
               <input id="emailMarketingConsent" name="emailMarketingConsent" type="checkbox" />
@@ -126,6 +158,9 @@
         <a class="account-submit celebration-continue" href="index.html">Mulai belanja</a>
       </div>
     </dialog>
-    <a class="floating-chat-link" href="https://wa.me/6282318500057?text=Halo%20Urbann%20Attier%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Urbann Attier melalui WhatsApp"><svg class="floating-chat-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.6 1 1.5 1.8 2.5 2.3.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .5-.3 1.2-.8 1.5-.5.4-1.1.5-1.8.3-1.4-.4-2.7-1.2-3.8-2.2-1.1-1-2-2.3-2.4-3.6-.2-.7-.1-1.3.2-1.9.2-.3.5-.6.8-.8Z" fill="currentColor"/></svg><span class="floating-chat-icon" aria-hidden="true">✆</span><span>Chat WhatsApp</span></a>
+  <footer class="contact-footer">
+  <p>Butuh bantuan?</p>
+  <a href="https://wa.me/6282318500057" target="_blank" rel="noopener noreferrer">WhatsApp Admin · 62823 1850 0057</a>
+</footer>
   </body>
 </html>

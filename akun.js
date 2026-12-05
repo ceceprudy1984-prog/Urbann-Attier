@@ -18,6 +18,19 @@ const loginButton = document.getElementById("loginButton");
 const registerButton = document.getElementById("registerButton");
 const memberCelebration = document.getElementById("memberCelebration");
 
+document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+  const input = document.getElementById(toggle.dataset.passwordToggle);
+  if (!input) return;
+
+  toggle.addEventListener("click", () => {
+    const showPassword = input.type === "password";
+    input.type = showPassword ? "text" : "password";
+    toggle.setAttribute("aria-pressed", String(showPassword));
+    toggle.setAttribute("aria-label", showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+    toggle.classList.toggle("is-visible", showPassword);
+  });
+});
+
 function showMemberCelebration() {
   if (memberCelebration && !memberCelebration.open) memberCelebration.showModal();
 }
@@ -38,6 +51,7 @@ function getAccountRedirect(mode = "verified") {
 }
 
 function showMode(mode) {
+  document.body.classList.toggle("account-register-mode", mode === "register");
   authPanel.hidden = false;
   profilePanel.hidden = true;
   loginForm.hidden = mode !== "login";
@@ -82,6 +96,7 @@ function recoveryRedirectError() {
 }
 
 async function loadCustomerProfile(session) {
+  document.body.classList.remove("account-register-mode");
   authPanel.hidden = true;
   profilePanel.hidden = false;
   document.getElementById("profileEmail").textContent = session.user.email || "";

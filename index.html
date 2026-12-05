@@ -46,18 +46,18 @@
   </script>
 
   <link rel="icon" type="image/x-icon" href="assets/Urban Attier.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261126-affiliate-invite" />
+  <link rel="stylesheet" href="style.css?v=20261205-footer-admin" />
   <script src="analytics.js"></script>
 </head>
 
 <body class="has-opening-splash opening-splash-active">
   <div class="opening-splash" id="openingSplash" aria-hidden="true">
-    <div class="opening-splash-logo-stage">
-      <img class="opening-splash-logo" src="assets/urban attier tf.png" alt="" fetchpriority="high" />
-    </div>
-    <div class="opening-splash-title-stage">
-      <p class="opening-splash-title">Elegan untuk<br /><span>setiap moment</span></p>
-    </div>
+    <svg class="opening-splash-mark" viewBox="0 0 240 150" aria-hidden="true">
+      <path class="opening-splash-crown" d="M78 49 L86 25 L103 39 L119 15 L136 39 L153 25 L161 49 Z M82 55 H157" />
+      <text class="opening-splash-wordmark" x="120" y="111">URBANN ATTIER</text>
+      <path class="opening-splash-underline" d="M54 124 H186" />
+    </svg>
+    <p class="opening-splash-tagline">Elegan di setiap momen</p>
   </div>
   <script>
     (() => {
@@ -81,22 +81,68 @@
   <dialog class="member-welcome" id="memberWelcome" aria-labelledby="memberWelcomeTitle" aria-describedby="memberWelcomeDescription">
     <div class="member-welcome-card">
       <button class="member-welcome-close" type="button" data-welcome-continue aria-label="Tutup pemberitahuan">&times;</button>
-      <img class="member-welcome-logo" src="assets/urban attier tf.png" alt="Logo Urbann Attier" />
-      <p class="section-label">PILIH CARA BERGABUNG</p>
-      <h2 id="memberWelcomeTitle">Bergabung dengan Urbann Attier</h2>
-      <p id="memberWelcomeDescription" class="member-welcome-intro">Anda ingin menikmati benefit belanja atau membagikan koleksi kami sebagai affiliate?</p>
+      <svg class="member-welcome-art" viewBox="0 0 260 205" role="img" aria-label="Karakter wanita berhijab tersenyum hangat dan melambaikan tangan kanannya">
+      <defs>
+        <path id="greeting-curve" d="M31 54 Q130 -5 229 54"/>
+        <radialGradient id="halo" cx="38%" cy="28%"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#f2dfd8"/></radialGradient>
+        <linearGradient id="hijab" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset=".48" stop-color="#f6eddd"/><stop offset="1" stop-color="#d7c5a9"/></linearGradient>
+        <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0c5"/><stop offset=".58" stop-color="#edb995"/><stop offset="1" stop-color="#d89576"/></linearGradient>
+        <radialGradient id="blush"><stop stop-color="#ee9c9e" stop-opacity=".65"/><stop offset="1" stop-color="#ee9c9e" stop-opacity="0"/></radialGradient>
+        <linearGradient id="blouse" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".55" stop-color="#f3e8d9"/><stop offset="1" stop-color="#d8c2a7"/></linearGradient>
+        <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf7"/><stop offset=".55" stop-color="#efe4d4"/><stop offset="1" stop-color="#cfb99e"/></linearGradient>
+        <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#795b49"/><stop offset="1" stop-color="#34251f"/></linearGradient>
+        <linearGradient id="flower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9ed"/><stop offset="1" stop-color="#dcae9b"/></linearGradient>
+        <filter id="softDepth" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dy="3" result="shadow"/><feColorMatrix in="shadow" type="matrix" values="0 0 0 0 0.20 0 0 0 0 0.13 0 0 0 0 0.10 0 0 0 .22 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <text fill="#9c713d" font-family="Georgia,serif" font-size="13" letter-spacing="1.2"><textPath href="#greeting-curve" startOffset="50%" text-anchor="middle">Selamat datang</textPath></text>
+      <circle cx="130" cy="116" r="70" fill="url(#halo)"/>
+      <g opacity=".7" fill="#e7b7b2"><circle cx="67" cy="91" r="4"/><circle cx="198" cy="103" r="4"/><circle cx="76" cy="145" r="2.5"/><circle cx="190" cy="147" r="2.5"/></g>
+      <!-- Bahu dan busana krem dengan sulaman bunga lembut -->
+      <path d="M77 198 Q79 151 101 139 L130 151 L159 139 Q183 151 185 198Z" fill="url(#blouse)" stroke="#d5c4aa" stroke-width="1" filter="url(#softDepth)"/>
+      <path d="M90 160 Q101 151 108 147 M171 158 Q160 150 153 147" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+      <g fill="url(#flower)" stroke="#caa98e" stroke-width=".6">
+        <circle cx="91" cy="151" r="4"/><circle cx="98" cy="148" r="4"/><circle cx="96" cy="155" r="4"/><circle cx="94" cy="151" r="2" fill="#d8ad76"/>
+        <circle cx="168" cy="149" r="4"/><circle cx="175" cy="151" r="4"/><circle cx="171" cy="156" r="4"/><circle cx="171" cy="152" r="2" fill="#d8ad76"/>
+      </g>
+      <path d="M96 160 q-6 5 -10 2 M165 162 q7 4 11 0" fill="none" stroke="#9b8a69" stroke-width="1.2"/>
+      <!-- Tangan kanan karakter berada di sisi kiri layar, dengan lengan baju -->
+      <path d="M100 144 Q82 140 73 122 L62 99 Q59 92 64 89 Q69 86 73 94 L85 111 Q91 118 101 123Z" fill="url(#sleeve)" stroke="#d0bda2" stroke-width="1" filter="url(#softDepth)"/>
+      <path d="M64 100 Q67 96 73 98" fill="none" stroke="#c5ae90" stroke-width="2"/>
+      <g class="wave-hand" fill="url(#face)" stroke="#c28668" stroke-width="1" stroke-linejoin="round" filter="url(#softDepth)">
+        <path d="M65 93 Q63 84 62 76 Q61 71 65 70 Q69 70 70 75 L72 84 L73 69 Q74 64 78 65 Q82 66 81 71 L79 86 L84 74 Q86 70 90 72 Q93 74 90 79 L85 92 Q90 87 93 91 Q96 95 91 99 L82 105 Q75 109 69 104Z"/>
+      </g>
+      <!-- Hijab ivory berlapis dan wajah bergaya lembut seperti referensi -->
+      <path d="M87 88 Q82 42 124 35 Q168 34 174 82 L181 136 Q166 155 149 147 Q130 163 110 150 Q86 146 78 124Z" fill="url(#hijab)" stroke="#c8b79e" stroke-width="1.2" filter="url(#softDepth)"/>
+      <path d="M99 79 Q101 52 128 49 Q153 51 157 78 L153 107 Q148 130 128 131 Q106 128 102 106Z" fill="url(#face)"/>
+      <path d="M96 83 Q98 45 128 43 Q160 45 164 83 Q150 66 132 64 Q111 63 99 88Z" fill="url(#hijab)" stroke="#d0bea3" stroke-width="1"/>
+      <path d="M94 86 Q89 117 109 143 Q95 144 84 130 L81 107Z M160 86 Q168 116 148 143 Q164 145 176 129 L174 104Z" fill="url(#hijab)" stroke="#d0bea3" stroke-width=".8"/>
+      <path d="M91 98 Q89 127 112 145 M166 96 Q170 126 148 145 M100 133 Q128 151 157 132" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="2.3" stroke-linecap="round"/>
+      <!-- Mata besar, pipi merona, dan senyum hangat -->
+      <ellipse cx="111" cy="94" rx="10" ry="12" fill="#fffdf8"/><ellipse cx="145" cy="94" rx="10" ry="12" fill="#fffdf8"/>
+      <ellipse cx="113" cy="95" rx="5.4" ry="8" fill="url(#iris)"/><ellipse cx="143" cy="95" rx="5.4" ry="8" fill="url(#iris)"/>
+      <circle cx="114.5" cy="92" r="2.4" fill="#fff"/><circle cx="144.5" cy="92" r="2.4" fill="#fff"/>
+      <path d="M100 89 Q110 80 121 88 M135 88 Q146 80 156 89" fill="none" stroke="#6f5145" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="103" cy="108" rx="11" ry="7" fill="url(#blush)"/><ellipse cx="153" cy="108" rx="11" ry="7" fill="url(#blush)"/>
+      <path d="M126 98 Q123 105 127 106" fill="none" stroke="#c8876d" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M116 113 Q128 124 141 112 Q139 125 128 126 Q119 124 116 113Z" fill="#bd706c"/>
+      <path d="M119 114 Q128 120 138 114" fill="none" stroke="#fff4eb" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Bunga kecil di sisi hijab -->
+      <g fill="url(#flower)" stroke="#d4b195" stroke-width=".8"><ellipse cx="160" cy="57" rx="4" ry="8"/><ellipse cx="160" cy="57" rx="4" ry="8" transform="rotate(72 160 57)"/><ellipse cx="160" cy="57" rx="4" ry="8" transform="rotate(144 160 57)"/><ellipse cx="160" cy="57" rx="4" ry="8" transform="rotate(216 160 57)"/><ellipse cx="160" cy="57" rx="4" ry="8" transform="rotate(288 160 57)"/><circle cx="160" cy="57" r="2.5" fill="#cda56f"/></g>
+    </svg>
+      <h2 id="memberWelcomeTitle">Selamat datang<br />di toko kami</h2>
+      <p id="memberWelcomeDescription" class="member-welcome-intro">Temukan pilihan busana dengan pengalaman berbelanja yang hangat, tenang, dan personal.</p>
+      <p class="member-welcome-custom">Kami juga melayani custom produk. Syarat &amp; ketentuan berlaku.</p>
+      <button class="welcome-browse" id="welcomeBrowseButton" type="button">Jelajahi koleksi</button>
       <div class="welcome-choice-grid">
         <article class="welcome-choice welcome-choice-member">
-          <p class="welcome-choice-label">UNTUK PELANGGAN</p>
-          <h3>Daftar sebagai member</h3>
-          <p>Nikmati diskon 5% untuk lima pesanan harga ecer pertama yang berhasil dibayar, serta kabar produk dan promo.</p>
-          <a class="btn btn-primary" id="welcomeRegisterButton" href="akun.html?mode=register">Buat akun member</a>
+          <p class="welcome-choice-lead">Nikmati keuntungan menjadi member kami.</p>
+          <p class="welcome-choice-detail">Diskon 5% untuk lima pesanan harga ecer pertama yang berhasil dibayar, serta kabar produk dan promo.</p>
+          <a class="btn btn-primary" id="welcomeRegisterButton" href="akun.html?mode=register">DAFTAR MEMBER</a>
         </article>
         <article class="welcome-choice welcome-choice-affiliate">
-          <p class="welcome-choice-label">UNTUK PARTNER PROMOSI</p>
-          <h3>Jadi affiliate</h3>
-          <p>Dapatkan komisi awal 8% dari pesanan yang memenuhi syarat. Raih bonus Rp500.000 saat mencapai 500 pcs dalam sebulan.</p>
-          <a class="btn btn-secondary" id="welcomeAffiliateButton" href="affiliate.html?mode=register#program-info">Lihat benefit &amp; syarat</a>
+          <p class="welcome-choice-lead">Daftar sebagai affiliate, nikmati komisi dan bonus affiliate.</p>
+          <p class="welcome-choice-detail">Komisi awal 8% untuk pesanan yang memenuhi syarat. Bonus Rp500.000 jika mencapai 500 pcs dalam sebulan.</p>
+          <a class="btn btn-secondary" id="welcomeAffiliateButton" href="affiliate.html#program-info">Pelajari program affiliate</a>
         </article>
       </div>
       <button class="welcome-continue" type="button" data-welcome-continue>Lanjut belanja tanpa mendaftar</button>
@@ -456,7 +502,7 @@
 
       <div class="footer-links">
         <h2>Bantuan pelanggan</h2>
-        <a href="https://wa.me/6282318500057?text=Halo%20Urbann%20Attier%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+        <a href="https://wa.me/6282318500057?text=Halo%20Urbann%20Attier%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer">WhatsApp Admin · 62823 1850 0057</a>
         <a href="https://wa.me/6282318500057?text=Halo%20Urbann%20Attier%2C%20saya%20tertarik%20menjadi%20reseller." target="_blank" rel="noopener noreferrer">Peluang reseller</a>
         <a href="#kontak">Informasi kontak</a>
         <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
@@ -486,8 +532,7 @@
   <script src="supabase-config.js"></script>
   <script src="main.js"></script>
   <script src="cart-store.js"></script>
-  <script src="welcome.js?v=20261126-affiliate-invite"></script>
-  <a class="floating-chat-link" href="https://wa.me/6282318500057?text=Halo%20Urbann%20Attier%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer" aria-label="Chat Urbann Attier melalui WhatsApp"><svg class="floating-chat-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L4 20l1.1-3.4A8.4 8.4 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.6 1 1.5 1.8 2.5 2.3.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .5-.3 1.2-.8 1.5-.5.4-1.1.5-1.8.3-1.4-.4-2.7-1.2-3.8-2.2-1.1-1-2-2.3-2.4-3.6-.2-.7-.1-1.3.2-1.9.2-.3.5-.6.8-.8Z" fill="currentColor"/></svg><span class="floating-chat-icon" aria-hidden="true">✆</span><span>Chat WhatsApp</span></a>
+  <script src="welcome.js?v=20261205-opening-animation-a-delay-3s"></script>
 </body>
 
 </html>

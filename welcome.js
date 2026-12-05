@@ -3,8 +3,8 @@
   if (!welcomeDialog || typeof welcomeDialog.showModal !== "function") return;
 
   // Jeda sebelum pilihan bergabung muncul setelah animasi pembuka selesai.
-  const WELCOME_DIALOG_DELAY_MS = 260;
-  const dismissedKey = "urbann-attier-member-welcome-v2";
+  const WELCOME_DIALOG_DELAY_MS = 3000;
+  const dismissedKey = "urbann-attier-member-welcome-v3";
   // Reuse the homepage client so auth helpers share a single session instance.
   const authClient = window.urbannSupabaseClient || null;
 
@@ -23,16 +23,56 @@
     }
   };
 
-  welcomeDialog.querySelectorAll("[data-welcome-continue]").forEach((button) => {
-    button.addEventListener("click", () => {
-      rememberChoice();
+  let closing = false;
+  const finishWelcome = (afterClose) => {
+    if (closing) return;
+    rememberChoice();
+    if (!welcomeDialog.open) {
+      afterClose?.();
+      return;
+    }
+
+    closing = true;
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
       welcomeDialog.close();
-    });
+      closing = false;
+      afterClose?.();
+      return;
+    }
+
+    welcomeDialog.classList.add("is-leaving");
+    window.setTimeout(() => {
+      if (welcomeDialog.open) welcomeDialog.close();
+      welcomeDialog.classList.remove("is-leaving");
+      closing = false;
+      afterClose?.();
+    }, 480);
+  };
+
+  welcomeDialog.querySelectorAll("[data-welcome-continue]").forEach((button) => {
+    button.addEventListener("click", () => finishWelcome());
   });
 
-  document.getElementById("welcomeRegisterButton")?.addEventListener("click", rememberChoice);
-  document.getElementById("welcomeAffiliateButton")?.addEventListener("click", rememberChoice);
-  welcomeDialog.addEventListener("cancel", rememberChoice);
+  document.getElementById("welcomeBrowseButton")?.addEventListener("click", () => {
+    finishWelcome(() => document.getElementById("produk")?.scrollIntoView({ behavior: "smooth" }));
+  });
+
+  const bindWelcomeNavigation = (id) => {
+    const link = document.getElementById(id);
+    link?.addEventListener("click", (event) => {
+      event.preventDefault();
+      const destination = link.href;
+      finishWelcome(() => window.location.assign(destination));
+    });
+  };
+  bindWelcomeNavigation("welcomeRegisterButton");
+  bindWelcomeNavigation("welcomeAffiliateButton");
+
+  welcomeDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    finishWelcome();
+  });
 
   const showWelcomeAfterSplash = async () => {
     if (alreadyDismissed || welcomeDialog.open) return;
